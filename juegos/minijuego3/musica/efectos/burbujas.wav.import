@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/burbujas.wav-3128a5be3163ceab8291255c8eeadb26.sample"
+
+[deps]
+
+source_file="res://juegos/minijuego3/musica/efectos/burbujas.wav"
+dest_files=[ "res://.import/burbujas.wav-3128a5be3163ceab8291255c8eeadb26.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

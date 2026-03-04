@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://juegos/minijuego2/escenas/hacha_asset.gd" type="Script" id=1]
+[ext_resource path="res://juegos/minijuego2/escenas/amennazaCtrl.gd" type="Script" id=2]
+[ext_resource path="res://juegos/minijuego2/hacha.png" type="Texture" id=3]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 46.5014, 66.6362 )
+
+[node name="HachaAsset" type="KinematicBody2D" groups=[
+"amenaza",
+]]
+script = ExtResource( 2 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( -3.05176e-05, 1.25992 )
+shape = SubResource( 1 )
+
+[node name="hacha_asset" type="TouchScreenButton" parent="."]
+position = Vector2( -110.233, -78.301 )
+normal = ExtResource( 3 )
+pressed = ExtResource( 3 )
+script = ExtResource( 1 )
+
+[connection signal="pressed" from="hacha_asset" to="hacha_asset" method="_on_hacha_asset_pressed"]

@@ -1,0 +1,135 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://fuentes/fuentep.TTF" type="DynamicFontData" id=1]
+[ext_resource path="res://juegos/progressbar/progreso_barra.png" type="Texture" id=2]
+[ext_resource path="res://juegos/progressbar/fondo_barra.png" type="Texture" id=3]
+[ext_resource path="res://juegos/minijuego2/lenador.png" type="Texture" id=4]
+[ext_resource path="res://juegos/progressbar/borde_barra.png" type="Texture" id=5]
+[ext_resource path="res://juegos/minijuego2/FondoDeforestacion.png" type="Texture" id=6]
+[ext_resource path="res://juegos/minijuego2/arbol.png" type="Texture" id=7]
+
+[sub_resource type="DynamicFont" id=1]
+size = 140
+outline_color = Color( 0.262745, 0.0980392, 0.0980392, 1 )
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 140
+outline_color = Color( 0.262745, 0.0980392, 0.0980392, 1 )
+font_data = ExtResource( 1 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "avanzar"
+length = 15.0
+loop = true
+step = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1, 2, 3, 4, 5, 6, 7, 8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 2.44267, -5.20575 ), Vector2( -911.525, 396.341 ), Vector2( -1571.42, 382.642 ), Vector2( -2445.23, 292.875 ), Vector2( -2477.99, -25.6331 ), Vector2( -1862.94, -5.79648 ), Vector2( -1448.66, -8.73398 ), Vector2( -592.208, 315.292 ), Vector2( 465.013, -6.45154 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 4, 8 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+
+[sub_resource type="CapsuleShape2D" id=4]
+radius = 224.416
+height = 291.871
+
+[node name="Minijuego2" type="Node"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = 2400.0
+margin_bottom = 1080.0
+texture = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureProgress" type="TextureProgress" parent="."]
+margin_left = 426.0
+margin_top = 54.0
+margin_right = 723.0
+margin_bottom = 92.0
+texture_under = ExtResource( 3 )
+texture_over = ExtResource( 5 )
+texture_progress = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Vidas" type="Label" parent="."]
+margin_left = 272.126
+margin_top = 19.3958
+margin_right = 375.126
+margin_bottom = 177.396
+custom_fonts/font = SubResource( 1 )
+custom_colors/font_color = Color( 0.258824, 0.152941, 0.152941, 1 )
+text = "0"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="tiempo" type="Label" parent="."]
+margin_left = 1393.46
+margin_top = 24.4355
+margin_right = 1496.46
+margin_bottom = 182.436
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.258824, 0.152941, 0.152941, 1 )
+text = "50"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="lenador" type="Position2D" parent="."]
+position = Vector2( 2175.68, 924.442 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Timer" type="Timer" parent="lenador"]
+wait_time = 1.5
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="lenador"]
+autoplay = "avanzar"
+anims/avanzar = SubResource( 3 )
+
+[node name="Sprite" type="Sprite" parent="lenador"]
+position = Vector2( -920.784, 396.148 )
+scale = Vector2( 0.755844, 0.733104 )
+texture = ExtResource( 4 )
+
+[node name="arbol" type="Area2D" parent="."]
+position = Vector2( 1144.91, 502.863 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Sprite" type="Sprite" parent="arbol"]
+texture = ExtResource( 7 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="arbol"]
+shape = SubResource( 4 )
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true

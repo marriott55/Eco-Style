@@ -1,0 +1,379 @@
+[gd_scene load_steps=36 format=2]
+
+[ext_resource path="res://juegos/minijuego3/assets/bolsa.tscn" type="PackedScene" id=1]
+[ext_resource path="res://juegos/minijuego3/assets/mzn.tscn" type="PackedScene" id=2]
+[ext_resource path="res://juegos/malo.gd" type="Script" id=3]
+[ext_resource path="res://juegos/minijuego3/touchPlayer.gd" type="Script" id=4]
+[ext_resource path="res://juegos/CtrlRisa.gd" type="Script" id=5]
+[ext_resource path="res://juegos/CtrlBurbujas.gd" type="Script" id=6]
+[ext_resource path="res://fuentes/fuentep.TTF" type="DynamicFontData" id=7]
+[ext_resource path="res://juegos/minijuego3/tileset/arena_ts.tres" type="TileSet" id=8]
+[ext_resource path="res://imagnes/mrTwister.png" type="Texture" id=9]
+[ext_resource path="res://juegos/minijuego3/imgs/fondoMar.png" type="Texture" id=10]
+[ext_resource path="res://juegos/minijuego3/imgs/cilantro/mentin01.png" type="Texture" id=11]
+[ext_resource path="res://juegos/minijuego3/imgs/cilantro/mentin02.png" type="Texture" id=12]
+[ext_resource path="res://juegos/minijuego3/imgs/cilantro/mentin05.png" type="Texture" id=13]
+[ext_resource path="res://juegos/minijuego3/imgs/cilantro/mentin04.png" type="Texture" id=14]
+[ext_resource path="res://juegos/minijuego3/imgs/cilantro/mentin03.png" type="Texture" id=15]
+[ext_resource path="res://juegos/minijuego3/imgs/pause.png" type="Texture" id=16]
+[ext_resource path="res://juegos/minijuego3/musica/efectos/burbujas.wav" type="AudioStream" id=17]
+[ext_resource path="res://juegos/minijuego3/imgs/like.png" type="Texture" id=18]
+[ext_resource path="res://juegos/minijuego3/imgs/dislike.png" type="Texture" id=19]
+[ext_resource path="res://juegos/minijuego3/assets/botella.tscn" type="PackedScene" id=20]
+[ext_resource path="res://juegos/minijuego3/assets/lata.tscn" type="PackedScene" id=21]
+[ext_resource path="res://juegos/minijuego3/assets/pescado.tscn" type="PackedScene" id=22]
+[ext_resource path="res://juegos/minijuego3/musica/efectos/risaMalvada.wav" type="AudioStream" id=23]
+[ext_resource path="res://juegos/minijuego3/imgs/pause_on.png" type="Texture" id=24]
+[ext_resource path="res://juegos/minijuego3/imgs/ic_help.png" type="Texture" id=25]
+[ext_resource path="res://juegos/minijuego3/imgs/ic_help_press.png" type="Texture" id=26]
+[ext_resource path="res://juegos/minijuego3/escenas_mar/controlPause.gd" type="Script" id=27]
+[ext_resource path="res://juegos/minijuego3/escenas_mar/controlMiniJuego.gd" type="Script" id=28]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 11 ) ],
+"loop": true,
+"name": "idle",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 12 ), ExtResource( 15 ), ExtResource( 14 ), ExtResource( 13 ) ],
+"loop": true,
+"name": "walk",
+"speed": 5.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 89.4176, 68.1467 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "avanzar"
+length = 15.0
+loop = true
+step = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.00693, 10, 11, 12, 13, 14, 15 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 2.44267, -5.20575 ), Vector2( 234.268, 2.35376 ), Vector2( 449.535, -101.5 ), Vector2( 672.167, 52.0584 ), Vector2( 875.9, -182.019 ), Vector2( 1093.84, 58.3206 ), Vector2( 1266.92, -169.778 ), Vector2( 1602.67, 9.77759 ), Vector2( 2020, -115.568 ), Vector2( 1719.7, 6.14104 ), Vector2( 1455.31, -187.247 ), Vector2( 1177.33, -12.2476 ), Vector2( 888.651, -199.475 ), Vector2( 573.089, 29.0709 ), Vector2( 287.766, -192.175 ), Vector2( 2.44266, -5.20575 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 8 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+
+[sub_resource type="DynamicFont" id=4]
+size = 101
+outline_size = 4
+outline_color = Color( 0.592157, 0.866667, 0.666667, 1 )
+font_data = ExtResource( 7 )
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 400, 100 )
+
+[sub_resource type="DynamicFont" id=6]
+size = 141
+outline_size = 1
+font_data = ExtResource( 7 )
+
+[sub_resource type="DynamicFont" id=7]
+size = 100
+outline_size = 1
+font_data = ExtResource( 7 )
+
+[node name="minijuego3" type="Node2D" groups=[
+"Main",
+]]
+script = ExtResource( 28 )
+
+[node name="Mundo" type="Node2D" parent="."]
+
+[node name="fondoMar" type="TextureRect" parent="Mundo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = 2400.0
+margin_bottom = 1080.0
+texture = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="player" type="Area2D" parent="Mundo"]
+position = Vector2( 605.283, 769.332 )
+script = ExtResource( 4 )
+
+[node name="cilantro" type="AnimatedSprite" parent="Mundo/player"]
+position = Vector2( 0.0902557, 31.0095 )
+frames = SubResource( 1 )
+animation = "walk"
+playing = true
+
+[node name="colllision" type="CollisionShape2D" parent="Mundo/player"]
+position = Vector2( 12.918, 15.5907 )
+shape = SubResource( 2 )
+
+[node name="enemigo" type="Position2D" parent="Mundo"]
+position = Vector2( 159.011, 344.614 )
+script = ExtResource( 3 )
+bolsa = ExtResource( 1 )
+mzn = ExtResource( 2 )
+botella = ExtResource( 20 )
+lata = ExtResource( 21 )
+pescado = ExtResource( 22 )
+
+[node name="Timer" type="Timer" parent="Mundo/enemigo"]
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Mundo/enemigo"]
+autoplay = "avanzar"
+anims/avanzar = SubResource( 3 )
+
+[node name="Sprite" type="Sprite" parent="Mundo/enemigo"]
+position = Vector2( 2.44267, -5.20575 )
+scale = Vector2( 0.755844, 0.733104 )
+texture = ExtResource( 9 )
+
+[node name="fondo" type="Node2D" parent="Mundo"]
+
+[node name="Piso" type="TileMap" parent="Mundo/fondo" groups=[
+"piso",
+]]
+tile_set = ExtResource( 8 )
+cell_size = Vector2( 62, 64 )
+format = 1
+tile_data = PoolIntArray( 1048576, 0, 0, 1048579, 0, 0, 1048582, 0, 0, 1048585, 0, 0, 1048588, 0, 0, 1048591, 0, 0, 1048594, 0, 0, 1048597, 0, 0, 1048600, 0, 0, 1048603, 0, 0, 1048606, 0, 0, 1048609, 0, 0, 1048612, 0, 0 )
+
+[node name="puntuaciones" type="Node2D" parent="Mundo"]
+
+[node name="dislike" type="Sprite" parent="Mundo/puntuaciones"]
+position = Vector2( 619.657, 62.8856 )
+texture = ExtResource( 19 )
+
+[node name="like" type="Sprite" parent="Mundo/puntuaciones"]
+position = Vector2( 205.461, 67.0017 )
+texture = ExtResource( 18 )
+
+[node name="puntos" type="Label" parent="Mundo/puntuaciones" groups=[
+"puntos_mar",
+]]
+margin_left = 261.0
+margin_top = 15.0
+margin_right = 565.0
+margin_bottom = 130.0
+custom_fonts/font = SubResource( 4 )
+custom_colors/font_color = Color( 0.294118, 0.0862745, 0.0862745, 1 )
+text = "0"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="damage" type="Label" parent="Mundo/puntuaciones" groups=[
+"damage_mar",
+]]
+margin_left = 678.0
+margin_top = 16.0
+margin_right = 993.0
+margin_bottom = 131.0
+custom_fonts/font = SubResource( 4 )
+custom_colors/font_color = Color( 0.294118, 0.0862745, 0.0862745, 1 )
+text = "0"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="nivel" type="Label" parent="Mundo/puntuaciones" groups=[
+"level_info",
+]]
+margin_left = 2080.92
+margin_top = 971.0
+margin_right = 2381.92
+margin_bottom = 1086.0
+custom_fonts/font = SubResource( 4 )
+custom_colors/font_color = Color( 0.294118, 0.0862745, 0.0862745, 1 )
+text = "Nivel 1"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="limites" type="Node2D" parent="Mundo"]
+
+[node name="top" type="Position2D" parent="Mundo/limites" groups=[
+"top",
+]]
+position = Vector2( -10.0793, 456.091 )
+
+[node name="bottom" type="Position2D" parent="Mundo/limites" groups=[
+"bottom",
+]]
+position = Vector2( -2.45177, 888.074 )
+
+[node name="burbujas" type="Node2D" parent="Mundo"]
+
+[node name="CtrlBurbujas" type="Timer" parent="Mundo/burbujas"]
+wait_time = 10.0
+autostart = true
+script = ExtResource( 6 )
+
+[node name="burbujas" type="AudioStreamPlayer" parent="Mundo/burbujas" groups=[
+"burbujas",
+]]
+stream = ExtResource( 17 )
+bus = "burbujas"
+
+[node name="risa" type="Node2D" parent="Mundo"]
+
+[node name="CtrlRisa" type="Timer" parent="Mundo/risa"]
+wait_time = 13.0
+autostart = true
+script = ExtResource( 5 )
+
+[node name="risa" type="AudioStreamPlayer" parent="Mundo/risa" groups=[
+"risa",
+]]
+stream = ExtResource( 23 )
+autoplay = true
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Mundo"]
+
+[node name="Pausa" type="Panel" parent="."]
+pause_mode = 2
+visible = false
+modulate = Color( 0.180392, 0.760784, 0.156863, 0.552941 )
+self_modulate = Color( 0.756863, 0.0784314, 0.0784314, 1 )
+margin_left = 596.922
+margin_top = 353.186
+margin_right = 1561.92
+margin_bottom = 839.186
+script = ExtResource( 27 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="btnPlay" type="TouchScreenButton" parent="Pausa"]
+position = Vector2( 251.61, 170.743 )
+scale = Vector2( 0.583548, 0.496545 )
+shape = SubResource( 5 )
+
+[node name="Label" type="Label" parent="Pausa/btnPlay"]
+margin_left = 164.861
+margin_top = 19.4895
+margin_right = 671.861
+margin_bottom = 178.49
+custom_fonts/font = SubResource( 6 )
+custom_colors/font_color = Color( 0.141176, 0.960784, 0.258824, 1 )
+text = "Reanudar"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="btnSalir" type="TouchScreenButton" parent="Pausa"]
+position = Vector2( 263.145, 309.824 )
+scale = Vector2( 0.583548, 0.496545 )
+shape = SubResource( 5 )
+
+[node name="Label" type="Label" parent="Pausa/btnSalir"]
+margin_left = 21.1867
+margin_top = 35.5497
+margin_right = 796.187
+margin_bottom = 194.55
+custom_fonts/font = SubResource( 6 )
+custom_colors/font_color = Color( 0.141176, 0.960784, 0.258824, 1 )
+text = "Salir del juego"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Ayuda" type="Panel" parent="."]
+pause_mode = 2
+visible = false
+modulate = Color( 0.180392, 0.760784, 0.156863, 0.552941 )
+self_modulate = Color( 0.756863, 0.0784314, 0.0784314, 1 )
+margin_left = 622.793
+margin_top = 193.832
+margin_right = 1587.79
+margin_bottom = 993.832
+script = ExtResource( 27 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="btnPlay" type="TouchScreenButton" parent="Ayuda"]
+position = Vector2( 249.231, 639.291 )
+scale = Vector2( 0.583548, 0.496545 )
+shape = SubResource( 5 )
+
+[node name="Label" type="Label" parent="Ayuda/btnPlay"]
+margin_left = 164.861
+margin_top = 19.4895
+margin_right = 671.861
+margin_bottom = 178.49
+custom_fonts/font = SubResource( 6 )
+custom_colors/font_color = Color( 0.141176, 0.960784, 0.258824, 1 )
+text = "Reanudar"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="tip1" type="Label" parent="Ayuda/btnPlay"]
+margin_left = -375.0
+margin_top = -1121.0
+margin_right = 1168.0
+margin_bottom = -821.0
+custom_fonts/font = SubResource( 7 )
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+text = "Para ganara puntos deberás atrapas la basura que arroja el villano al mar"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="tip2" type="Label" parent="Ayuda/btnPlay"]
+margin_left = -359.196
+margin_top = -800.075
+margin_right = 1183.81
+margin_bottom = -455.075
+custom_fonts/font = SubResource( 7 )
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+text = "Muevete deslizando tu dedo sobre la pantalla en dirección de la basura que quieres atrapar"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="btnPause" type="TouchScreenButton" parent="."]
+position = Vector2( 2112.85, 75.817 )
+scale = Vector2( 0.75, 0.634855 )
+normal = ExtResource( 16 )
+pressed = ExtResource( 24 )
+
+[node name="btnHelp" type="TouchScreenButton" parent="."]
+position = Vector2( 1812.9, 67.1287 )
+scale = Vector2( 0.75, 0.634855 )
+normal = ExtResource( 25 )
+pressed = ExtResource( 26 )
+
+[connection signal="body_shape_entered" from="Mundo/player" to="Mundo/player" method="_on_player_body_shape_entered"]
+[connection signal="timeout" from="Mundo/enemigo/Timer" to="Mundo/enemigo" method="_on_Timer_timeout"]
+[connection signal="timeout" from="Mundo/burbujas/CtrlBurbujas" to="Mundo/burbujas/CtrlBurbujas" method="_on_CtrlBurbujas_timeout"]
+[connection signal="timeout" from="Mundo/risa/CtrlRisa" to="Mundo/risa/CtrlRisa" method="_on_CtrlRisa_timeout"]
+[connection signal="pressed" from="Pausa/btnPlay" to="Pausa" method="_on_btnPlay_pressed"]
+[connection signal="pressed" from="Pausa/btnSalir" to="Pausa" method="_on_btnSalir_pressed"]
+[connection signal="pressed" from="Ayuda/btnPlay" to="Ayuda" method="_on_btnPlay_pressed"]
+[connection signal="pressed" from="btnPause" to="." method="_on_btnPause_pressed"]
+[connection signal="pressed" from="btnHelp" to="." method="_on_btnHelp_pressed"]

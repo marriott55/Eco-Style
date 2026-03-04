@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://juegos/reciclar/Reciclando.tscn" type="PackedScene" id=1]
+
+[node name="Node" type="Node"]
+
+[node name="basura" parent="." instance=ExtResource( 1 )]

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/musicaLenador.ogg-24544caab456d8fb7591005096f6c12f.oggstr"
+
+[deps]
+
+source_file="res://musica/musicaLenador.ogg"
+dest_files=[ "res://.import/musicaLenador.ogg-24544caab456d8fb7591005096f6c12f.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/fondoMar.ogg-c44dd32bd15786412ae9bcfb0a31fa0f.oggstr"
+
+[deps]
+
+source_file="res://juegos/minijuego3/musica/fondoMar.ogg"
+dest_files=[ "res://.import/fondoMar.ogg-c44dd32bd15786412ae9bcfb0a31fa0f.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

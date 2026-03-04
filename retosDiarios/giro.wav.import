@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/giro.wav-a186adb0cd33b080dbb11b79b976b80f.sample"
+
+[deps]
+
+source_file="res://retosDiarios/giro.wav"
+dest_files=[ "res://.import/giro.wav-a186adb0cd33b080dbb11b79b976b80f.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

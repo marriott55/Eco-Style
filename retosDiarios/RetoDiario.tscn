@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://retosDiarios/Tierra/Tierra.tscn" type="PackedScene" id=1]
+[ext_resource path="res://retosDiarios/ControlRetoDiario.gd" type="Script" id=2]
+[ext_resource path="res://imagnes/fondo/FONDO.png" type="Texture" id=3]
+[ext_resource path="res://fuentes/fuentep.TTF" type="DynamicFontData" id=4]
+
+[sub_resource type="DynamicFont" id=1]
+size = 150
+outline_size = 1
+outline_color = Color( 0.364706, 0.0470588, 0.0470588, 1 )
+font_data = ExtResource( 4 )
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -12.0
+margin_right = 2054.0
+margin_bottom = 883.0
+rect_scale = Vector2( 1.16895, 1.2127 )
+texture = ExtResource( 3 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Tierra" parent="." instance=ExtResource( 1 )]
+position = Vector2( 1200.36, 789.428 )
+
+[node name="Label" type="Label" parent="."]
+margin_left = 454.439
+margin_top = 359.841
+margin_right = 1385.44
+margin_bottom = 528.841
+rect_scale = Vector2( 1.61154, 1.90276 )
+custom_fonts/font = SubResource( 1 )
+custom_colors/font_color = Color( 0.101961, 1, 0.137255, 1 )
+text = "Buscando reto..."
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="efx_giro" type="AudioStreamPlayer" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://imagnes/botones/configuracion.png" type="Texture" id=1]
+[ext_resource path="res://imagnes/botones/flecha.png" type="Texture" id=2]
+[ext_resource path="res://imagnes/botones/flechaPress.png" type="Texture" id=3]
+[ext_resource path="res://imagnes/botones/configuracionPress.png" type="Texture" id=4]
+[ext_resource path="res://imagnes/fondo/FONDO.png" type="Texture" id=5]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="configuracion" type="TouchScreenButton" parent="."]
+position = Vector2( 2073.94, 98.0013 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 4 )
+
+[node name="regresar" type="TouchScreenButton" parent="."]
+position = Vector2( 177.349, 83.0623 )
+normal = ExtResource( 2 )
+pressed = ExtResource( 3 )
